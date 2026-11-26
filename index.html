@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Trunfo das Lendas</title>
+  <meta name="description" content="Jogo de cartas com 128 lendas do futebol, dos anos 90 a 2026.">
+  <meta name="theme-color" content="#0b1220">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lendas">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+
+    <!-- INÍCIO -->
+    <section class="screen" id="home" data-screen>
+      <div class="home-hero">
+        <div class="logo" aria-hidden="true"><span>★</span></div>
+        <h1>Trunfo das Lendas</h1>
+        <p class="muted">128 lendas do futebol · anos 90 a 2026</p>
+      </div>
+      <div class="menu">
+        <button class="btn primary" id="btn-continue" hidden>
+          <span>Continuar partida</span><small id="continue-info"></small>
+        </button>
+        <button class="btn primary" data-go="setup">Jogar contra o computador</button>
+        <button class="btn" id="btn-online" disabled>
+          <span>Online com amigos</span><small class="tag">Em breve</small>
+        </button>
+        <button class="btn" data-go="album">Álbum de cartas</button>
+        <div class="menu-row">
+          <button class="btn" data-go="stats">Estatísticas</button>
+          <button class="btn" data-go="rules">Como jogar</button>
+        </div>
+      </div>
+      <p class="foot muted">As notas são uma avaliação do jogo, não estatísticas oficiais.</p>
+    </section>
+
+    <!-- CONFIGURAÇÃO -->
+    <section class="screen" id="setup" data-screen hidden>
+      <header class="bar">
+        <button class="icon-btn" data-back aria-label="Voltar">‹</button>
+        <h2>Nova partida</h2><span></span>
+      </header>
+      <div class="panel">
+        <h3>Dificuldade</h3>
+        <div class="seg" data-setting="level">
+          <button data-v="facil">Fácil</button><button data-v="normal">Normal</button><button data-v="dificil">Difícil</button>
+        </div>
+        <h3>Cartas por jogador</h3>
+        <div class="seg" data-setting="perPlayer">
+          <button data-v="16">16</button><button data-v="24">24</button><button data-v="32">32</button><button data-v="all">Todas</button>
+        </div>
+        <h3>Modo</h3>
+        <div class="seg" data-setting="mode">
+          <button data-v="classico">Clássico</button><button data-v="rapido">Rápido</button>
+        </div>
+        <p class="hint muted" id="mode-hint"></p>
+        <h3>Quem começa</h3>
+        <div class="seg" data-setting="first">
+          <button data-v="sorteio">Sorteio</button><button data-v="p1">Você</button><button data-v="p2">Computador</button>
+        </div>
+      </div>
+      <button class="btn primary big" id="btn-start">Começar</button>
+    </section>
+
+    <!-- PARTIDA -->
+    <section class="screen" id="game" data-screen hidden>
+      <header class="bar">
+        <button class="icon-btn" data-back aria-label="Sair">✕</button>
+        <h2 id="round-label">Rodada 1</h2>
+        <span class="chip" id="level-label"></span>
+      </header>
+      <div class="score">
+        <div class="side you"><small>Você</small><b id="count-p1">0</b></div>
+        <div class="mid">
+          <div class="meter"><i id="meter-fill"></i></div>
+          <small id="pot-label" class="muted">Monte: 0</small>
+        </div>
+        <div class="side cpu"><small>Computador</small><b id="count-p2">0</b></div>
+      </div>
+      <p class="turn" id="turn-label"></p>
+      <div id="my-card" class="card-slot"></div>
+    </section>
+
+    <!-- ÁLBUM -->
+    <section class="screen" id="album" data-screen hidden>
+      <header class="bar">
+        <button class="icon-btn" data-back aria-label="Voltar">‹</button>
+        <h2>Álbum</h2><span class="chip" id="album-count"></span>
+      </header>
+      <input type="search" id="album-search" class="search" placeholder="Buscar jogador ou país" autocomplete="off">
+      <div class="chips" id="album-filters"></div>
+      <div class="grid" id="album-grid"></div>
+    </section>
+
+    <!-- ESTATÍSTICAS -->
+    <section class="screen" id="stats" data-screen hidden>
+      <header class="bar">
+        <button class="icon-btn" data-back aria-label="Voltar">‹</button>
+        <h2>Estatísticas</h2><span></span>
+      </header>
+      <div class="tiles" id="stats-tiles"></div>
+      <button class="btn ghost" id="btn-reset-stats">Zerar estatísticas</button>
+    </section>
+
+    <!-- REGRAS -->
+    <section class="screen" id="rules" data-screen hidden>
+      <header class="bar">
+        <button class="icon-btn" data-back aria-label="Voltar">‹</button>
+        <h2>Como jogar</h2><span></span>
+      </header>
+      <div class="panel prose">
+        <p>As cartas são sorteadas e divididas entre você e o computador. Cada um só vê a carta do topo do próprio monte.</p>
+        <p><b>Quem está na vez escolhe um atributo</b> (Ataque, Defesa, Técnica, Velocidade, Físico ou Títulos). A nota mais alta vence e leva as duas cartas para o fim do próprio monte. Quem venceu escolhe na próxima rodada.</p>
+        <p><b>Empate:</b> as duas cartas vão para o monte do meio, e quem vencer a rodada seguinte leva tudo.</p>
+        <p><b>Super Trunfo ★:</b> vence qualquer carta, menos as do <b>grupo A</b> (goleiros). Ele sempre entra no sorteio da partida.</p>
+        <p><b>Clássico:</b> vence quem ficar com todas as cartas. <b>Rápido:</b> 20 rodadas, e vence quem tiver mais cartas no final.</p>
+        <p><b>Dificuldade:</b> no Fácil o computador escolhe ao acaso. No Normal, ele escolhe a maior nota. No Difícil, escolhe o atributo mais difícil de ser batido.</p>
+        <p class="muted">As notas de 0 a 100 são uma avaliação do jogo, não estatísticas oficiais.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Revelação da rodada -->
+  <div class="overlay" id="reveal" hidden>
+    <div class="sheet">
+      <p class="attr-title" id="reveal-attr"></p>
+      <div class="duel">
+        <div><small>Você</small><div id="reveal-p1"></div></div>
+        <div><small>Computador</small><div id="reveal-p2" class="flip"></div></div>
+      </div>
+      <h3 id="reveal-result"></h3>
+      <p class="muted" id="reveal-reason"></p>
+      <button class="btn primary big" id="btn-next">Continuar</button>
+    </div>
+  </div>
+
+  <!-- Fim de jogo -->
+  <div class="overlay" id="over" hidden>
+    <div class="sheet center">
+      <div class="trophy" id="over-icon"></div>
+      <h2 id="over-title"></h2>
+      <p class="muted" id="over-text"></p>
+      <button class="btn primary big" id="btn-again">Jogar de novo</button>
+      <button class="btn" id="btn-menu">Menu</button>
+    </div>
+  </div>
+
+  <!-- Modal genérico -->
+  <div class="overlay" id="modal" hidden>
+    <div class="sheet" id="modal-body"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
