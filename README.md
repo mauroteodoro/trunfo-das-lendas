@@ -1,5 +1,7 @@
 # Trunfo das Lendas
 
+▶️ **Jogar:** https://mauroteodoro.github.io/trunfo-das-lendas/
+
 Jogo de cartas no estilo "trunfo" com **128 lendas do futebol, dos anos 90 a 2026**.
 É um PWA: abre no navegador e pode ser instalado na tela de início do celular.
 
